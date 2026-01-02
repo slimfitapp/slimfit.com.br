@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slim Fit - Estratégia de Emagrecimento</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="img/favicon.png" type="image/png">
+    <link rel="stylesheet" href="css/landing.css">
+    <!-- Remix Icon -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="landing-header">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="ri-leaf-fill" style="color: var(--primary);"></i> Slim Fit
+            </div>
+            <nav class="nav-links">
+                <a href="#metodo">O Método</a>
+                <a href="#funcionalidades">Funcionalidades</a>
+                <a href="#planos">Planos</a>
+            </nav>
+            <button class="btn btn-secondary btn-open-auth" data-mode="login">Área de Membros</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content fade-in-up">
+            <span class="hero-badge">Método Definitivo</span>
+            <h1 class="hero-title">Descubra o plano ideal para <br><span class="hero-highlight">transformar</span> seu
+                corpo.</h1>
+            <p class="hero-subtitle">Responda nosso quiz de perfil e receba uma estratégia personalizada com 3 dias de
+                acesso grátis.</p>
+            <div class="hero-cta">
+                <button class="btn btn-primary btn-large" id="btnStartQuiz">Fazer Análise de Perfil</button>
+                <div style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">
+                    <i class="ri-time-line" style="color: var(--primary); vertical-align: middle;"></i> Leva 1 minuto
+                </div>
+            </div>
+            <div class="hero-visual fade-in-up">
+                <img src="img/dashboard-preview.png" alt="Preview da Plataforma Slim Fit"
+                    style="width: 100%; height: auto; display: block; border-radius: 24px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Points -->
+    <section class="section pain-points" id="metodo">
+        <div class="container">
+            <div class="text-center fade-in-up">
+                <h2 class="section-title">Por que é tão difícil?</h2>
+                <p class="hero-subtitle" style="margin-bottom: 3rem;">O ciclo da falha que impede seus resultados.</p>
+            </div>
+            <div class="pain-grid">
+                <div class="pain-card fade-in-up">
+                    <div class="pain-icon"><i class="ri-spam-2-line"></i></div>
+                    <h3 class="pain-title">Excesso de Informação</h3>
+                    <p class="pain-text">Dietas 'milagrosas' e treinos complexos que só geram confusão e ansiedade.</p>
+                </div>
+                <div class="pain-card fade-in-up">
+                    <div class="pain-icon"><i class="ri-bar-chart-grouped-line"></i></div>
+                    <h3 class="pain-title">Falta de Constância</h3>
+                    <p class="pain-text">Começar é fácil, mas manter a disciplina sem um sistema claro é quase
+                        impossível.</p>
+                </div>
+                <div class="pain-card fade-in-up">
+                    <div class="pain-icon"><i class="ri-emotion-unhappy-line"></i></div>
+                    <h3 class="pain-title">Frustração Imediata</h3>
+                    <p class="pain-text">A falta de resultados visíveis nas primeiras semanas leva à desistência rápida.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution / Features -->
+    <section class="section solution" id="funcionalidades" style="background: #F9FAFB;">
+        <div class="container">
+            <div class="feature-row fade-in-up">
+                <div style="flex: 1;">
+                    <span
+                        style="color: var(--primary); font-weight: 700; text-transform: uppercase; font-size: 0.85rem;">Simplicidade</span>
+                    <h2 class="feature-heading">Foque no que importa</h2>
+                    <p style="color: var(--text-muted); line-height: 1.6; font-size: 1.1rem; margin-bottom: 1.5rem;">
+                        Removemos o ruído. A dashboard foca apenas em 3 métricas essenciais: Peso, Consistência e
+                        Hábitos. Sem gráficos complexos ou dados inúteis.
+                    </p>
+                    <div style="display: flex; gap: 1rem; color: var(--text-main); font-weight: 500;">
+                        <div><i class="ri-check-line" style="color: var(--primary);"></i> Registro Rápido</div>
+                        <div><i class="ri-check-line" style="color: var(--primary);"></i> Visão Clara</div>
+                    </div>
+                </div>
+                <div class="feature-image"
+                    style="display: flex; align-items: center; justify-content: center; gap: 1.5rem; flex-direction: column;">
+                    <!-- Metric 1: Peso -->
+                    <div class="metric-card fade-in-up" style="animation-delay: 0.1s;">
+                        <div class="metric-icon"><i class="ri-scales-3-line"></i></div>
+                        <div>
+                            <div class="metric-label">Peso Corporal</div>
+                            <div class="metric-value">70.5 kg</div>
+                        </div>
+                    </div>
+                    <!-- Metric 2: Constância -->
+                    <div class="metric-card fade-in-up" style="animation-delay: 0.2s; margin-left: 2rem;">
+                        <div class="metric-icon"><i class="ri-calendar-check-line"></i></div>
+                        <div>
+                            <div class="metric-label">Constância</div>
+                            <div class="metric-value">85%</div>
+                        </div>
+                    </div>
+                    <!-- Metric 3: Hábitos -->
+                    <div class="metric-card fade-in-up" style="animation-delay: 0.3s;">
+                        <div class="metric-icon"><i class="ri-check-double-line"></i></div>
+                        <div>
+                            <div class="metric-label">Hábitos</div>
+                            <div class="metric-value">4/5 Hoje</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section pricing" id="planos">
+        <div class="container">
+            <div class="text-center fade-in-up" style="margin-bottom: 4rem;">
+                <h2 class="section-title">Planos Transparentes</h2>
+                <p class="hero-subtitle">Comece com 3 dias grátis em qualquer opção.</p>
+            </div>
+            <div class="pricing-grid">
+                <!-- Monthly -->
+                <div class="pricing-card fade-in-up">
+                    <h3 class="plan-name">Mensal</h3>
+                    <div class="plan-price">R$ 29<span>/mês</span></div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Flexibilidade total.</p>
+                    <ul class="pricing-features">
+                        <li><i class="ri-check-line check-icon"></i> Acesso completo</li>
+                        <li><i class="ri-check-line check-icon"></i> Sem fidelidade</li>
+                        <li><i class="ri-check-line check-icon"></i> Cancelamento fácil</li>
+                    </ul>
+                    <button class="btn btn-secondary btn-open-auth" data-mode="signup" style="width: 100%;">Testar
+                        Grátis</button>
+                </div>
+                <!-- Annual -->
+                <div class="pricing-card popular fade-in-up">
+                    <span class="popular-badge">Mais Escolhido</span>
+                    <h3 class="plan-name">Anual</h3>
+                    <div class="plan-price">R$ 19<span>/mês</span></div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Faturado R$ 228/ano.</p>
+                    <ul class="pricing-features">
+                        <li><i class="ri-check-line check-icon"></i> <b>Economia de 35%</b></li>
+                        <li><i class="ri-check-line check-icon"></i> Planejamento de longo prazo</li>
+                        <li><i class="ri-check-line check-icon"></i> Suporte prioritário</li>
+                    </ul>
+                    <button class="btn btn-primary btn-open-auth" data-mode="signup" style="width: 100%;">Testar
+                        Grátis</button>
+                </div>
+                <!-- Quarterly -->
+                <div class="pricing-card fade-in-up">
+                    <h3 class="plan-name">Trimestral</h3>
+                    <div class="plan-price">R$ 24<span>/mês</span></div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Equilíbrio ideal.</p>
+                    <ul class="pricing-features">
+                        <li><i class="ri-check-line check-icon"></i> Economia moderada</li>
+                        <li><i class="ri-check-line check-icon"></i> Renovação a cada 3 meses</li>
+                        <li><i class="ri-check-line check-icon"></i> Foco trimestral</li>
+                    </ul>
+                    <button class="btn btn-secondary btn-open-auth" data-mode="signup" style="width: 100%;">Testar
+                        Grátis</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="logo" style="font-size: 1.2rem;">Slim Fit</div>
+            <div class="copyright" style="color: var(--text-muted); font-size: 0.85rem;">&copy; 2024 Slim Fit. Todos os
+                direitos reservados.</div>
+        </div>
+    </footer>
+
+    <!-- PREMIUM QUIZ MODAL -->
+    <div id="quizModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-close quiz-close"><i class="ri-close-line"></i></div>
+
+            <div class="quiz-progress">
+                <div class="q-dot active" id="qDot1"></div>
+                <div class="q-dot" id="qDot2"></div>
+                <div class="q-dot" id="qDot3"></div>
+                <div class="q-dot" id="qDot4"></div>
+                <div class="q-dot" id="qDot5"></div>
+                <div class="q-dot" id="qDot6"></div>
+            </div>
+
+            <!-- Q1 -->
+            <div class="quiz-step active slide-up" id="qStep1">
+                <h2 class="quiz-question">1. Qual seu principal objetivo hoje?</h2>
+                <div class="quiz-options">
+                    <div class="quiz-opt-card" data-next="2" data-score="1"><i
+                            class="ri-fire-line quiz-opt-icon"></i><span class="quiz-opt-text">Emagrecer com
+                            saúde</span></div>
+                    <div class="quiz-opt-card" data-next="2" data-score="2"><i
+                            class="ri-arm-fill quiz-opt-icon"></i><span class="quiz-opt-text">Ganhar massa magra</span>
+                    </div>
+                    <div class="quiz-opt-card" data-next="2" data-score="2"><i
+                            class="ri-heart-pulse-line quiz-opt-icon"></i><span class="quiz-opt-text">Definição
+                            muscular</span></div>
+                </div>
+            </div>
+            <!-- Q2 -->
+            <div class="quiz-step" id="qStep2">
+                <h2 class="quiz-question">2. Em quanto tempo quer ver resultados?</h2>
+                <div class="quiz-options">
+                    <div class="quiz-opt-card" data-next="3" data-score="1"><i
+                            class="ri-run-line quiz-opt-icon"></i><span class="quiz-opt-text">Urgente (30-60
+                            dias)</span></div>
+                    <div class="quiz-opt-card" data-next="3" data-score="3"><i
+                            class="ri-time-line quiz-opt-icon"></i><span class="quiz-opt-text">Médio prazo (3-6
+                            meses)</span></div>
+                    <div class="quiz-opt-card" data-next="3" data-score="5"><i
+                            class="ri-calendar-check-line quiz-opt-icon"></i><span class="quiz-opt-text">Longo prazo
+                            (Estilo de vida)</span></div>
+                </div>
+            </div>
+            <!-- Q3 -->
+            <div class="quiz-step" id="qStep3">
+                <h2 class="quiz-question">3. Qual seu nível de comprometimento?</h2>
+                <div class="quiz-options">
+                    <div class="quiz-opt-card" data-next="4" data-score="5"><i
+                            class="ri-trophy-line quiz-opt-icon"></i><span class="quiz-opt-text">Alto! Faço o que for
+                            preciso.</span></div>
+                    <div class="quiz-opt-card" data-next="4" data-score="3"><i
+                            class="ri-thumb-up-line quiz-opt-icon"></i><span class="quiz-opt-text">Médio, mas vou me
+                            esforçar.</span></div>
+                    <div class="quiz-opt-card" data-next="4" data-score="1"><i
+                            class="ri-search-line quiz-opt-icon"></i><span class="quiz-opt-text">Baixo, estou
+                            começando.</span></div>
+                </div>
+            </div>
+            <!-- Q4 -->
+            <div class="quiz-step" id="qStep4">
+                <h2 class="quiz-question">4. Quantos dias pode treinar?</h2>
+                <div class="quiz-options">
+                    <div class="quiz-opt-card" data-next="5" data-score="1"><i
+                            class="ri-number-1 quiz-opt-icon"></i><span class="quiz-opt-text">1-2 dias por semana</span>
+                    </div>
+                    <div class="quiz-opt-card" data-next="5" data-score="3"><i
+                            class="ri-number-3 quiz-opt-icon"></i><span class="quiz-opt-text">3-4 dias por semana</span>
+                    </div>
+                    <div class="quiz-opt-card" data-next="5" data-score="5"><i
+                            class="ri-number-5 quiz-opt-icon"></i><span class="quiz-opt-text">5+ dias por semana</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Q5 -->
+            <div class="quiz-step" id="qStep5">
+                <h2 class="quiz-question">5. Tempo disponível por dia?</h2>
+                <div class="quiz-options">
+                    <div class="quiz-opt-card" data-next="6" data-score="1"><i
+                            class="ri-timer-line quiz-opt-icon"></i><span class="quiz-opt-text">30 minutos</span></div>
+                    <div class="quiz-opt-card" data-next="6" data-score="3"><i
+                            class="ri-time-fill quiz-opt-icon"></i><span class="quiz-opt-text">45-60 minutos</span>
+                    </div>
+                    <div class="quiz-opt-card" data-next="6" data-score="5"><i
+                            class="ri-history-line quiz-opt-icon"></i><span class="quiz-opt-text">Mais de 1 hora</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Q6 -->
+            <div class="quiz-step" id="qStep6">
+                <h2 class="quiz-question">6. O que é prioridade pra você?</h2>
+                <div class="quiz-options">
+                    <div class="quiz-opt-card" data-finish="true" data-score="1"><i
+                            class="ri-rocket-line quiz-opt-icon"></i><span class="quiz-opt-text">Rapidez e
+                            praticidade</span></div>
+                    <div class="quiz-opt-card" data-finish="true" data-score="3"><i
+                            class="ri-scales-3-line quiz-opt-icon"></i><span class="quiz-opt-text">Equilíbrio e
+                            flexibilidade</span></div>
+                    <div class="quiz-opt-card" data-finish="true" data-score="5"><i
+                            class="ri-anchor-line quiz-opt-icon"></i><span class="quiz-opt-text">Consistência e
+                            disciplina</span></div>
+                </div>
+            </div>
+
+            <!-- Result -->
+            <div class="quiz-step text-center" id="qResult">
+                <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 0;">Perfil Analisado!</h2>
+
+                <div class="rec-card slide-up">
+                    <span class="rec-badge" id="recBadge">Plano Ideal</span>
+                    <h3 class="rec-plan-name" id="recPlanName">--</h3>
+                    <div class="rec-period" id="recReason"
+                        style="font-size: 0.9rem; margin-top: 5px; color: #064E3B; font-weight: 500; max-width: 400px; margin-left: auto; margin-right: auto;">
+                    </div>
+                    <span class="rec-price-highlight" id="recPlanPrice">--</span>
+                    <span class="rec-period" id="recPeriod">--</span>
+                    <div class="rec-features">
+                        <div><i class="ri-check-line" style="color:#10B981"></i> <span id="recFeat1">--</span></div>
+                        <div><i class="ri-check-line" style="color:#10B981"></i> <span id="recFeat2">--</span></div>
+                        <div><i class="ri-check-line" style="color:#10B981"></i> <span id="recFeat3">--</span></div>
+                    </div>
+                </div>
+
+                <div style="padding: 0 1rem;">
+                    <button class="btn btn-primary btn-large" id="btnAcceptRec"
+                        style="width: 100%; box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4);">
+                        Liberar 3 Dias Grátis
+                    </button>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem; font-weight: 500;">
+                        Cobrança do <b id="recBilledName">Plano</b> só após o teste.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal (Simplified) -->
+    <div id="authModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-close"><i class="ri-close-line"></i></div>
+
+            <div class="text-center" style="margin-bottom: 2rem;">
+                <div
+                    style="font-size: 1.5rem; color: var(--primary); margin-bottom: 1rem; width: 50px; height: 50px; background: var(--primary-light); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;">
+                    <i class="ri-shield-keyhole-line"></i>
+                </div>
+                <h2 id="modalTitle">Criar Conta</h2>
+                <p id="modalSubtitle" style="color: var(--text-muted); font-size: 0.9rem;">3 Dias Grátis • Plano <span
+                        id="authPlanLabel" style="font-weight:700;">--</span></p>
+            </div>
+
+            <form id="authForm">
+                <div id="authStep1">
+                    <div class="form-group" id="groupName">
+                        <label class="form-label">Nome Completo</label>
+                        <input type="text" id="name" class="form-input" placeholder="Seu nome">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">E-mail</label>
+                        <input type="email" id="email" class="form-input" required placeholder="seu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Senha</label>
+                        <input type="password" id="password" class="form-input" required placeholder="******">
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="btnSubmit"
+                        style="width: 100%; margin-top: 1rem;">Iniciar Teste Grátis</button>
+                </div>
+            </form>
+            <div class="text-center" style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-muted);">
+                <span id="modalSwitchText">Já tem conta? <a href="#"
+                        style="color: var(--primary); font-weight: 600;">Entrar</a></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/db.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slim Fit - Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="img/favicon.png" type="image/png">
+    <link rel="stylesheet" href="css/app.css">
+    <!-- Remix Icon -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Onboarding Overlay -->
+    <div id="onboardingOverlay" class="onboarding-overlay hidden" style="transition: opacity 0.5s ease;">
+        <div class="onboarding-card">
+
+            <div class="step-indicator">
+                <div class="step-dot active"></div>
+                <div class="step-dot"></div>
+                <div class="step-dot"></div>
+                <!-- <div class="step-dot"></div> Removed 4th dot as per reduced logic, or keeping it? Logic has 3 steps + loading. Let's keep 4 visuals if needed or reduce to 3. Matches logic. -->
+            </div>
+
+            <!-- Step 1: Info -->
+            <div class="onboarding-step">
+                <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-main);">Vamos personalizar</h2>
+                <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem;">Para criar seu plano,
+                    precisamos de dados básicos.</p>
+
+                <div class="form-group">
+                    <label class="form-label">Peso atual (kg)</label>
+                    <input type="number" id="onboardingWeight" class="form-input" placeholder="Ex: 70.5"
+                        style="font-size: 1.2rem; padding: 1rem; text-align: center;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Altura (cm)</label>
+                    <input type="number" id="onboardingHeight" class="form-input" placeholder="Ex: 170"
+                        style="font-size: 1.2rem; padding: 1rem; text-align: center;">
+                </div>
+
+                <button class="btn btn-primary next-step" style="width: 100%; margin-top: 1rem;">Próximo</button>
+            </div>
+
+            <div class="onboarding-step hidden">
+                <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--text-main);">Seu objetivo principal?
+                </h2>
+                <div class="option-grid" style="margin-bottom: 2rem;">
+                    <div class="option-card" data-value="perder_peso">Perder Peso</div>
+                    <div class="option-card" data-value="ganhar_massa">Ganhar Massa</div>
+                    <div class="option-card" data-value="manutencao">Manutenção</div>
+                    <div class="option-card" data-value="saude">Saúde</div>
+                </div>
+                <button class="btn btn-primary next-step" style="width: 100%;">Próximo</button>
+            </div>
+
+            <div class="onboarding-step hidden">
+                <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--text-main);">Nível de atividade?</h2>
+                <div class="option-grid" style="margin-bottom: 2rem;">
+                    <div class="option-card" data-value="sedentario">Sedentário</div>
+                    <div class="option-card" data-value="leve">Leve</div>
+                    <div class="option-card" data-value="moderado">Moderado</div>
+                    <div class="option-card" data-value="intenso">Intenso</div>
+                </div>
+                <button class="btn btn-primary next-step" style="width: 100%;">Gerar Plano</button>
+            </div>
+
+            <div class="onboarding-step hidden text-center">
+                <div style="margin-bottom: 2rem;">
+                    <i class="ri-loader-4-line"
+                        style="font-size: 3rem; color: var(--primary); animation: spin 1s linear infinite;"></i>
+                </div>
+                <h2 id="loadingText" style="color: var(--text-main);">Criando estratégia...</h2>
+                <style>
+                    @keyframes spin {
+                        100% {
+                            transform: rotate(360deg);
+                        }
+                    }
+                </style>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Main App Content -->
+    <header class="app-header">
+        <div class="container app-nav">
+            <div class="logo">
+                <i class="ri-leaf-fill" style="color: var(--primary);"></i> Slim Fit
+            </div>
+            <div class="user-profile">
+                <div class="user-info">
+                    <span>Olá, Visitante</span>
+                </div>
+                <div class="avatar">V</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+
+        <!-- Welcome Title -->
+        <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: flex-end;">
+            <div>
+                <h1 style="font-size: 1.75rem;">Visão Geral</h1>
+                <p style="color: var(--text-muted);">Sua evolução diaria.</p>
+            </div>
+            <div style="color: var(--text-muted); font-size: 0.9rem;">
+                Hoje, <span style="color: var(--text-main); font-weight: 600;" id="currentDateDisplay">--</span>
+            </div>
+        </div>
+
+        <!-- Quick Stats Row -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">Peso Atual</span>
+                    <i class="ri-scales-3-line stat-icon"></i>
+                </div>
+                <div class="stat-value"><span id="displayWeightVal">--</span> <span
+                        style="font-size: 1rem; color: var(--text-muted); font-weight: normal;">kg</span></div>
+                <div style="margin-top: 0.5rem;"><span class="stat-tag green">Meta: <span
+                            id="displayGoalWeight">--</span>kg</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">Constância</span>
+                    <i class="ri-calendar-check-line stat-icon"></i>
+                </div>
+                <div class="stat-value">0%</div>
+                <div style="margin-top: 0.5rem;"><span class="stat-tag gray">Inicio</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span class="stat-label">Sequência</span>
+                    <i class="ri-fire-line stat-icon"></i>
+                </div>
+                <div class="stat-value">0 <span
+                        style="font-size: 1rem; color: var(--text-muted); font-weight: normal;">dias</span></div>
+                <div style="margin-top: 0.5rem;"><span class="stat-tag gray">Comece hoje</span></div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Left Column: Meals & Chart -->
+            <div class="column-main">
+
+                <!-- Meals -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Refeições de Hoje</div>
+                        <button
+                            style="color: var(--primary); font-weight: 600; font-size: 0.9rem; background: none; border: none; cursor: pointer;">Opções</button>
+                    </div>
+
+                    <div class="meal-list">
+                        <!-- Breakfast -->
+                        <div class="meal-item">
+                            <div class="meal-time">08:00</div>
+                            <div class="meal-content">
+                                <div class="meal-name">Ovos Mexidos</div>
+                                <div class="meal-desc">Com espinafre e café preto</div>
+                            </div>
+                            <div class="meal-check"></div>
+                        </div>
+
+                        <!-- Lunch -->
+                        <div class="meal-item">
+                            <div class="meal-time">12:30</div>
+                            <div class="meal-content">
+                                <div class="meal-name">Frango Grelhado</div>
+                                <div class="meal-desc">Salada verde e arroz integral</div>
+                            </div>
+                            <div class="meal-check"></div>
+                        </div>
+
+                        <!-- Snack -->
+                        <div class="meal-item">
+                            <div class="meal-time">16:00</div>
+                            <div class="meal-content">
+                                <div class="meal-name">Iogurte + Fruta</div>
+                                <div class="meal-desc">Natural com morangos</div>
+                            </div>
+                            <div class="meal-check"></div>
+                        </div>
+
+                        <!-- Dinner -->
+                        <div class="meal-item">
+                            <div class="meal-time">20:00</div>
+                            <div class="meal-content">
+                                <div class="meal-name">Peixe Assado</div>
+                                <div class="meal-desc">Legumes no vapor</div>
+                            </div>
+                            <div class="meal-check"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart (CSS Mock) -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Histórico de Peso</div>
+                    </div>
+                    <div
+                        style="height: 200px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 1rem; border-bottom: 1px solid var(--border);">
+                        <!-- Bars -->
+                        <div style="width: 8%; height: 60%; background: #F3F4F6; border-radius: 4px;"></div>
+                        <div style="width: 8%; height: 58%; background: #F3F4F6; border-radius: 4px;"></div>
+                        <div style="width: 8%; height: 55%; background: #F3F4F6; border-radius: 4px;"></div>
+                        <div style="width: 8%; height: 52%; background: #F3F4F6; border-radius: 4px;"></div>
+                        <div style="width: 8%; height: 50%; background: #F3F4F6; border-radius: 4px;"></div>
+                        <div style="width: 8%; height: 48%; background: #D1FAE5; border-radius: 4px;"></div>
+                        <div style="width: 8%; height: 45%; background: #10B981; border-radius: 4px;"></div>
+                    </div>
+                    <div
+                        style="display: flex; justify-content: space-between; margin-top: 1rem; padding: 0 1rem; color: var(--text-muted); font-size: 0.8rem;">
+                        <span>01 Jan</span>
+                        <span>Hoje</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Habits & Alerts -->
+            <div class="column-side">
+
+                <!-- Habits -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Hábitos</div>
+                    </div>
+                    <div class="habit-list">
+                        <div class="habit-item">
+                            <div class="habit-info">
+                                <i class="ri-drop-line habit-icon"></i>
+                                <span class="habit-name">2L Água</span>
+                            </div>
+                            <div class="meal-check"></div>
+                        </div>
+                        <div class="habit-item">
+                            <div class="habit-info">
+                                <i class="ri-zzz-line habit-icon"></i>
+                                <span class="habit-name">7h Sono</span>
+                            </div>
+                            <div class="meal-check"></div>
+                        </div>
+                        <div class="habit-item">
+                            <div class="habit-info">
+                                <i class="ri-walk-line habit-icon"></i>
+                                <span class="habit-name">Caminhada</span>
+                            </div>
+                            <div class="meal-check"></div>
+                        </div>
+                        <div class="habit-item">
+                            <div class="habit-info">
+                                <i class="ri-book-read-line habit-icon"></i>
+                                <span class="habit-name">Leitura</span>
+                            </div>
+                            <div class="meal-check"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tip -->
+                <div class="tip-card">
+                    <i class="ri-lightbulb-flash-line tip-icon"></i>
+                    <div class="tip-content">
+                        <p>Dica: Beber água 30 minutos antes das refeições ajuda na saciedade e digestão.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Action Button -->
+    <button class="fab-checkin">
+        <i class="ri-add-line" style="font-size: 1.2rem;"></i> Registro Rápido
+    </button>
+
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
